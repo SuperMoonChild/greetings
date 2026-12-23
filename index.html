@@ -485,4 +485,174 @@
         </p>
         <p>
           In <strong>2027</strong>, I’m dropping new projects and refusing to drop the brush,<br />
-          Publishing a <strong>Fintech book
+          Publishing a <strong>Fintech book</strong> <em>(my editor is going to need a crush... of caffeine)</em>.<br />
+          Building a fun <strong>SF community</strong>—zero cringe, just cool people hanging out,<br />
+          Basically turning “I’ll do it next year” into something to actually brag about.
+        </p>
+        <p>
+          Thanks for sticking with me through the chaos, the drafts, and the snacks—<br />
+          Wishing you <strong>health, happiness, and wealth</strong> (mostly wealth, so you can relax).<br />
+          Let’s make <strong>2027</strong> unreasonably fun together!
+        </p>
+      </div>
+
+      <!-- 画作画廊 -->
+      <div class="gallery-section">
+        <div class="gallery-title">My Very Serious Art Progress</div>
+        <div class="gallery-sub">(No critics harmed in the making of these canvases)</div>
+        <div class="gallery-grid">
+          <div class="art-card">
+            <img src="snow.jpg" alt="Winter Snow Bridge Painting" />
+            <div class="art-caption">Winter Bridge<br /><em>Seasonal vibes</em></div>
+          </div>
+          <div class="art-card">
+            <img src="sunflower.jpg" alt="Impressionist Sunflowers Painting" />
+            <div class="art-caption">Sunflowers<br /><em>Impressionist era</em></div>
+          </div>
+          <div class="art-card">
+            <img src="abstract.jpg" alt="Abstract Shapes Painting" />
+            <div class="art-caption">Abstract Pop<br /><em>Pure chaos &amp; dots</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="signoff">
+        Merry Christmas &amp; Happy New Year, happy holiday of your choice,
+        <span class="signature">Kylie</span>
+      </div>
+
+      <div class="reindeer-footer">🦌💨🎄</div>
+
+      <button class="replay-btn" onclick="closeCard()">Close Box</button>
+    </div>
+  </div>
+
+  <script>
+    const confettiCanvas = document.getElementById("confetti");
+    const cCtx = confettiCanvas.getContext("2d");
+    let cWidth = (confettiCanvas.width = window.innerWidth);
+    let cHeight = (confettiCanvas.height = window.innerHeight);
+    let particles = [];
+
+    function spawnConfetti() {
+      particles = [];
+      const colors = ["#f9d423", "#ff4d4d", "#ffffff", "#4dabf7", "#51cf66", "#fcc419"];
+      for (let i = 0; i < 90; i++) {
+        particles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight / 2 - 50,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.7) * 14 - 4,
+          r: Math.random() * 4 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.012
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      if (particles.length === 0) return;
+      cCtx.clearRect(0, 0, cWidth, cHeight);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(idx, 1);
+          return;
+        }
+        cCtx.fillStyle = p.color;
+        cCtx.globalAlpha = p.alpha;
+        cCtx.beginPath();
+        cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cCtx.fill();
+      });
+      cCtx.globalAlpha = 1;
+      requestAnimationFrame(animateConfetti);
+    }
+
+    function openCard() {
+      const lid = document.getElementById("giftLid");
+      const env = document.getElementById("envelope");
+      const card = document.getElementById("card");
+      
+      lid.style.transform = "translateY(-40px) rotate(-15deg)";
+      spawnConfetti();
+
+      setTimeout(() => {
+        env.style.opacity = "0";
+        setTimeout(() => {
+          env.style.display = "none";
+          card.style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 250);
+      }, 350);
+    }
+
+    function closeCard() {
+      const lid = document.getElementById("giftLid");
+      const env = document.getElementById("envelope");
+      const card = document.getElementById("card");
+      
+      card.style.display = "none";
+      env.style.display = "block";
+      lid.style.transform = "none";
+      setTimeout(() => {
+        env.style.opacity = "1";
+      }, 20);
+    }
+
+    // 飘雪动画
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const snowflakes = Array.from({ length: 85 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.8 + 1,
+      d: Math.random() * 1.2 + 0.4,
+      wind: (Math.random() - 0.5) * 0.5
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath();
+      for (const f of snowflakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      moveSnow();
+    }
+
+    function moveSnow() {
+      for (const f of snowflakes) {
+        f.y += f.d;
+        f.x += f.wind;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      cWidth = confettiCanvas.width = window.innerWidth;
+      cHeight = confettiCanvas.height = window.innerHeight;
+    });
+
+    drawSnow();
+  </script>
+</body>
+</html>
