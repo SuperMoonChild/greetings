@@ -126,7 +126,6 @@
       margin: 0 auto;
     }
 
-    /* 礼盒盖子 */
     .gift-lid {
       position: absolute;
       top: 15px;
@@ -162,7 +161,6 @@
       background: #f9d423;
     }
 
-    /* 礼盒箱体 */
     .gift-body {
       position: absolute;
       top: 48px;
@@ -232,7 +230,6 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* 卡片顶部装饰 */
     .card-header-art {
       font-size: 52px;
       line-height: 1;
@@ -401,6 +398,108 @@
       color: #8c6a58;
     }
 
+    /* 幸运饼干抽签区 */
+    .fortune-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 2px dashed rgba(212, 175, 55, 0.5);
+    }
+
+    .fortune-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      color: #a61e22;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .fortune-sub {
+      font-size: 12.5px;
+      color: #72594d;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .cookie-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #c3141e, #8b1e24);
+      color: #fdf0cd;
+      border: 2px solid #f9d423;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(166, 30, 34, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cookie-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(166, 30, 34, 0.35);
+    }
+
+    .cookie-icon {
+      font-size: 20px;
+      display: inline-block;
+    }
+
+    .cookie-shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-18deg) scale(1.15); }
+      40% { transform: rotate(18deg) scale(1.15); }
+      60% { transform: rotate(-12deg) scale(1.1); }
+      80% { transform: rotate(12deg) scale(1.1); }
+    }
+
+    .fortune-slip {
+      display: none;
+      margin: 16px auto 0;
+      max-width: 440px;
+      background: #fffdf9;
+      border: 1.5px solid #d4af37;
+      border-left: 6px solid #a61e22;
+      border-right: 6px solid #a61e22;
+      border-radius: 8px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      animation: slipReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slipReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fortune-en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      color: #a61e22;
+      font-weight: bold;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .fortune-zh {
+      font-size: 13.5px;
+      color: #5c4335;
+      margin-bottom: 6px;
+    }
+
+    .fortune-lucky {
+      font-size: 11px;
+      color: #9c731e;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
     .replay-btn {
       margin-top: 24px;
       background: transparent;
@@ -419,7 +518,6 @@
       transform: scale(1.02);
     }
 
-    /* 纸屑粒子画布 */
     #confetti {
       position: fixed;
       inset: 0;
@@ -528,11 +626,107 @@
         </div>
       </div>
 
+      <!-- 随机幸运饼干抽签 -->
+      <div class="fortune-section">
+        <div class="fortune-title">🥠 2027 Fortune Cookie Draw</div>
+        <div class="fortune-sub">Tap to crack open your holiday luck (unlimited retries!)</div>
+        <button class="cookie-btn" onclick="drawFortune()">
+          <span class="cookie-icon" id="cookieIcon">🥠</span>
+          <span id="cookieBtnText">Crack a Fortune Cookie</span>
+        </button>
+        <div class="fortune-slip" id="fortuneSlip">
+          <div class="fortune-en" id="fortuneEn"></div>
+          <div class="fortune-zh" id="fortuneZh"></div>
+          <div class="fortune-lucky" id="fortuneLucky"></div>
+        </div>
+      </div>
+
       <button class="replay-btn" onclick="closeCard()">Close Box</button>
     </div>
   </div>
 
   <script>
+    const fortunes = [
+      {
+        en: "Love is on the way! Stop scrolling and go outside.",
+        zh: "爱情来了！别刷手机了，多出门转转。",
+        lucky: "Lucky Numbers: 5 · 20 · 13 · 14"
+      },
+      {
+        en: "Big money energy in 2027. Your wallet is about to get heavier.",
+        zh: "2027 暴富体质上线，钱包即将鼓起来！",
+        lucky: "Lucky Numbers: 8 · 18 · 28 · 88"
+      },
+      {
+        en: "A surprise dinner invitation will turn into your favorite memory.",
+        zh: "一顿突如其来的晚饭，会变成你今年最棒的回忆。",
+        lucky: "Lucky Numbers: 3 · 11 · 22 · 45"
+      },
+      {
+        en: "You will finally sleep 8 full hours and feel like a new person.",
+        zh: "你会睡满 8 小时，醒来感觉重获新生。",
+        lucky: "Lucky Numbers: 7 · 8 · 23 · 60"
+      },
+      {
+        en: "A cute crush is about to text you first. Stay cool.",
+        zh: "你的心动对象快要主动发消息啦，稳住！",
+        lucky: "Lucky Numbers: 2 · 9 · 19 · 52"
+      },
+      {
+        en: "Plot twist: the thing you’ve been worrying about works out effortlessly.",
+        zh: "神转折：你一直在担心的事，最后会顺得离谱。",
+        lucky: "Lucky Numbers: 6 · 16 · 26 · 66"
+      },
+      {
+        en: "Zero toxic energy allowed in your 2027. Only good vibes and snacks.",
+        zh: "2027 自动屏蔽所有烂人烂事，只留开心和好吃的。",
+        lucky: "Lucky Numbers: 1 · 10 · 21 · 77"
+      },
+      {
+        en: "An unexpected trip is calling. Pack the good outfits.",
+        zh: "一场说走就走的旅行正在召唤你，带上好看的衣服！",
+        lucky: "Lucky Numbers: 4 · 12 · 29 · 37"
+      },
+      {
+        en: "Your side project (or secret talent) is going to shine way brighter than expected.",
+        zh: "你的隐藏天赋或新计划，会比你想象中更闪闪发光。",
+        lucky: "Lucky Numbers: 9 · 15 · 27 · 99"
+      },
+      {
+        en: "Health, wealth, and zero Sunday scaries await you this year.",
+        zh: "今年祝你健康、有钱，而且周日晚上再也不焦虑。",
+        lucky: "Lucky Numbers: 7 · 14 · 21 · 42"
+      }
+    ];
+
+    let lastFortuneIndex = -1;
+
+    function drawFortune() {
+      const icon = document.getElementById("cookieIcon");
+      const slip = document.getElementById("fortuneSlip");
+      const btnText = document.getElementById("cookieBtnText");
+
+      icon.classList.remove("cookie-shake");
+      void icon.offsetWidth;
+      icon.classList.add("cookie-shake");
+
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * fortunes.length);
+      } while (idx === lastFortuneIndex && fortunes.length > 1);
+      lastFortuneIndex = idx;
+
+      const f = fortunes[idx];
+      document.getElementById("fortuneEn").textContent = `"${f.en}"`;
+      document.getElementById("fortuneZh").textContent = f.zh;
+      document.getElementById("fortuneLucky").textContent = f.lucky;
+
+      slip.style.display = "none";
+      void slip.offsetWidth;
+      slip.style.display = "block";
+      btnText.textContent = "Draw Another Fortune";
+    }
+
     const confettiCanvas = document.getElementById("confetti");
     const cCtx = confettiCanvas.getContext("2d");
     let cWidth = (confettiCanvas.width = window.innerWidth);
@@ -583,7 +777,7 @@
       const lid = document.getElementById("giftLid");
       const env = document.getElementById("envelope");
       const card = document.getElementById("card");
-      
+
       lid.style.transform = "translateY(-40px) rotate(-15deg)";
       spawnConfetti();
 
@@ -601,7 +795,7 @@
       const lid = document.getElementById("giftLid");
       const env = document.getElementById("envelope");
       const card = document.getElementById("card");
-      
+
       card.style.display = "none";
       env.style.display = "block";
       lid.style.transform = "none";
