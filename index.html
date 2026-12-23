@@ -143,13 +143,14 @@
 
     .gift-bow {
       position: absolute;
-      top: -24px;
+      top: -12px;
       left: 45px;
       width: 50px;
       height: 25px;
       background: #f9d423;
       border-radius: 50% 50% 0 0;
       clip-path: polygon(0 100%, 25% 0, 50% 70%, 75% 0, 100% 100%);
+      z-index: 5;
     }
 
     .gift-ribbon-v {
@@ -211,7 +212,11 @@
     .card {
       display: none;
       width: 100%;
-      background: linear-gradient(165deg, #fffcf5 0%, #f6ebda 100%);
+      background-color: #fffcf5;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.16) 1.5px, transparent 1.5px),
+        linear-gradient(165deg, #fffcf5 0%, #f6ebda 100%);
+      background-size: 24px 24px, 100% 100%;
       color: #2b201a;
       border-radius: 24px;
       padding: 36px 24px 32px;
@@ -220,8 +225,6 @@
       border: 3px solid #d4af37;
       position: relative;
       animation: popUpCard 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-      background-image: radial-gradient(rgba(212, 175, 55, 0.15) 1.5px, transparent 1.5px);
-      background-size: 24px 24px;
     }
 
     @keyframes popUpCard {
@@ -253,8 +256,35 @@
       color: #9c731e;
       letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       font-weight: 700;
+    }
+
+    .signoff {
+      margin-top: 8px;
+      margin-bottom: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15.5px;
+      color: #44342a;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .signature {
+      display: block;
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: bold;
+      font-style: normal;
+      color: #a61e22;
+      letter-spacing: 1px;
+    }
+
+    .reindeer-top {
+      font-size: 26px;
+      margin: 6px 0 16px;
+      opacity: 0.9;
+      letter-spacing: 4px;
     }
 
     .divider {
@@ -262,7 +292,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       color: #d4af37;
     }
 
@@ -282,7 +312,7 @@
       text-align: left;
       max-width: 500px;
       margin: 0 auto 28px;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.72);
       padding: 20px 22px;
       border-radius: 16px;
       border: 1px solid rgba(212, 175, 55, 0.35);
@@ -371,35 +401,8 @@
       color: #8c6a58;
     }
 
-    .signoff {
-      margin-top: 28px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
-      color: #44342a;
-      font-style: italic;
-      line-height: 1.5;
-    }
-
-    .signature {
-      display: block;
-      margin-top: 6px;
-      font-size: 24px;
-      font-weight: bold;
-      font-style: normal;
-      color: #a61e22;
-      letter-spacing: 1px;
-    }
-
-    /* 底部奔跑驯鹿剪影 */
-    .reindeer-footer {
-      font-size: 26px;
-      margin: 14px 0 6px;
-      opacity: 0.85;
-      letter-spacing: 4px;
-    }
-
     .replay-btn {
-      margin-top: 18px;
+      margin-top: 24px;
       background: transparent;
       border: 1px solid rgba(166, 30, 34, 0.35);
       color: #a61e22;
@@ -474,8 +477,17 @@
       <div class="card-header-art">🎅🏼 🦌 ✨</div>
       <h1>Ho Ho Ho &amp; Here's My 2026</h1>
       <div class="subtitle">Holiday Dispatch from Kylie</div>
+
+      <!-- 置顶的祝福语与署名 -->
+      <div class="signoff">
+        Merry Christmas &amp; Happy New Year, happy holiday of your choice,
+        <span class="signature">Kylie</span>
+      </div>
+      <div class="reindeer-top">🦌💨🎄</div>
+
       <div class="divider">❄️ 🎄 ❄️</div>
 
+      <!-- 英文打油诗 -->
       <div class="poem">
         <p>
           This year I gained a few pounds—call it <em>personal growth</em>,<br />
@@ -515,13 +527,6 @@
           </div>
         </div>
       </div>
-
-      <div class="signoff">
-        Merry Christmas &amp; Happy New Year, happy holiday of your choice,
-        <span class="signature">Kylie</span>
-      </div>
-
-      <div class="reindeer-footer">🦌💨🎄</div>
 
       <button class="replay-btn" onclick="closeCard()">Close Box</button>
     </div>
